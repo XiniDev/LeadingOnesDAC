@@ -1,0 +1,40 @@
+Experiments:
+
+------  Set 1: impact of epsilon decay, 360 runs
+
+gamma = 0.99
+loss_function = "smooth_l1_loss"
+epsilon_decay = True
+epsilon_decay_end_value = 0.01
+batch_size = 2048
+
+k in [3,10,15,20], "evenly_spread","initial_segment"
+k in [3,5,7], "powers_of_2"
+epsilon in [0.2, 0.5]:
+epsilon_decay_end_point in [0.5, 0.7, 0.9]
+
+------  Set 2: batch size, 165 runs
+
+gamma = 0.99
+loss_function = "smooth_l1_loss"
+epsilon_decay = False
+epsilon_decay_end_value = epsilon_decay_end_point = 0
+epsilon = 0.2
+
+batch_size in [2048, 4096, 8192]
+k in [3,10,15,20], "evenly_spread","initial_segment"
+k in [3,5,7], "powers_of_2"
+
+------  Set 3: impact of batch_size and epsilon decay, 220 runs
+
+gamma = 0.99
+loss_function = "smooth_l1_loss"
+epsilon_decay = True
+epsilon_decay_end_value = 0.01
+
+k in [3,10,15,20], "evenly_spread","initial_segment"
+k in [3,5,7], "powers_of_2"
+
+epsilon in [0.2]:
+epsilon_decay_end_point in [0.5, 0.7]
+batch_size in [2048, 4096]

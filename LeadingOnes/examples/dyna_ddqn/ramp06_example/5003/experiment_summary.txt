@@ -1,0 +1,11 @@
+Experiment repeated 5 times
+Configuration file: train_conf.yml
+Total runtime: 60535.43 seconds
+Average time per run: 12107.09 seconds
+
+Run directories (named by seed):
+  - 2316769340
+  - 4230778177
+  - 1419104384
+  - 368167622
+  - 212008693

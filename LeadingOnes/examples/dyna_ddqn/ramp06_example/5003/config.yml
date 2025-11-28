@@ -1,0 +1,60 @@
+experiment:
+    n_cores:                        1
+    n_episodes:                     100000
+    n_steps:                        250000
+    eval_interval:                  2000
+    #n_eval_episodes_per_instance:   20
+    save_agent_at_every_eval:       True
+    use_formula:                    True
+    #use_cuda:                       False
+    seed:                           123
+    log_level:                      2
+
+bench:
+    name:                           "Theory"
+    alias:                          "evenly_spread"
+    discrete_action:                True
+    action_choices:                 [1, 17, 33]
+    problem:                        "LeadingOnes"    
+    instance_set_path:              "lo_rls_50_random.csv"
+    observation_description:        "n,f(x)"
+    reward_choice:                  "imp_minus_evals"
+    seed:                           42
+    
+eval_env:
+    reward_choice:                  "minus_evals"
+    
+agent:
+    name:                           "dyna_ddqn_local"
+    epsilon:                        0.2
+    epsilon_decay:                  False
+    epsilon_decay_end_point:        0.5
+    epsilon_decay_end_value:        0.05
+    begin_learning_after:           10000
+    batch_size:                     2048
+    gamma:                          0.98
+    loss_function:                  mse_loss
+    # Dyna parameters
+    late_sa_concat:                 False
+    use_embedding:                  False
+    hidden_scale:                   2
+    expectation_losses:             False
+    expectation_losses_alpha:       0.5
+    expectation_losses_mid:         0.4
+    expectation_losses_end:         0.8
+    compute_rewards_dones:          False
+    bellman_approx:                 False
+    loss_ratio:                     [1.0, 1.0, 1.0]
+    adaptive_planning:              "ramp"
+    n_planning_steps:               10
+    n_planning_steps_range:         [1, 10]
+    adaptive_planning_end:          0.6
+    model_learning_rate:            0.001
+    action_selection:               "random"
+    action_selection_epsilon:       0.2
+    prioritized_sweeping:           False
+    ps_theta:                       0.001
+    ps_epsilon_opt:                 0
+    ps_max_queue_size:              1000
+    ps_identity_fallback:           False
+
